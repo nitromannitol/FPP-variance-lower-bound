@@ -39,11 +39,10 @@ jobs:
     # After a build run: only if it succeeded, was a push to main or a manual
     # run of main, and ran on this repository's own commit.
     if: >-
-      github.event.repository.private == false &&
-      (github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
-      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event)))
+      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -122,34 +121,3 @@ jobs:
       - name: Run the toolchain's lake comparator
         timeout-minutes: 300
         run: ./scripts/verify-comparators.sh "${{ matrix.comparator }}"
-
-  # Trusted private main only. Use a one-job runner with a pre-provisioned
-  # checkout, pinned dependencies and a local Lean queue. No pull requests.
-  private-check:
-    if: >-
-      github.event.repository.private == true &&
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event)))
-    runs-on: fpp-verification
-    timeout-minutes: 180
-    steps:
-      - name: Check the private main commit
-        shell: bash
-        env:
-          EXPECTED: ${{ github.event.workflow_run.head_sha || github.sha }}
-        run: |
-          set -euo pipefail
-          cd "$FPP_CHECKOUT"
-          test "$(git rev-parse HEAD)" = "$EXPECTED"
-          test -z "$(git status --porcelain)"
-          run_queued() {
-            if ! "$LQ" --cmd "$PWD" "$@" > "$RUNNER_TEMP/queue.log" 2>&1; then
-              echo "Queued verification failed."
-              return 1
-            fi
-          }
-          run_queued ./scripts/verify-comparators.sh
-          echo "Graph and Lattice passed Lean, NanoDa and con-ron."
