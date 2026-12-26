@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event.repository.private == false
     name: Build and axiom audit
     runs-on: ubuntu-24.04
     # GitHub's hard maximum for a hosted job.
@@ -128,3 +129,41 @@ jobs:
         with:
           path: .lake/build
           key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Trusted private main only. Use a one-job runner with a pre-provisioned
+  # checkout, pinned dependencies and a local Lean queue. No pull requests.
+  private-check:
+    if: >-
+      github.event.repository.private == true &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request'
+    runs-on: fpp-verification
+    timeout-minutes: 180
+    steps:
+      - name: Check the private main commit
+        shell: bash
+        env:
+          EXPECTED: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          cd "$FPP_CHECKOUT"
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          test -z "$(git status --porcelain)"
+          run_queued() {
+            if ! "$LQ" --cmd "$PWD" "$@" > "$RUNNER_TEMP/queue.log" 2>&1; then
+              echo "Queued verification failed."
+              return 1
+            fi
+          }
+          python3 scripts/check-lean-sources.py
+          python3 scripts/check-metadata.py
+          python3 scripts/lattice_codes.py
+          run_queued bash -eo pipefail -c '
+            lake build 2>&1 | tee "$1"
+            if grep -E "^warning: (\./)?(LatticeFPP|Passage|Audit)" "$1" |
+               grep -vE "^warning: (\./)?Audit/[A-Za-z0-9_]+/Challenge\.lean:[0-9]+:[0-9]+: declaration uses .sorry.$"; then
+              exit 1
+            fi
+            python3 scripts/check-axioms.py
+          ' verify "$RUNNER_TEMP/build.log"
+          echo "Build and axiom checks passed."
