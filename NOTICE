@@ -1,0 +1,6 @@
+Power fluctuations for uniform lattice first-passage percolation
+
+The workflows and verification scripts are adapted from the Apache-2.0
+project FPP-variance (https://github.com/nitromannitol/FPP-variance).
+Copyright 2026 Scott Armstrong and Ahmed Bou-Rabee.
+The adaptations cover this project's sources, theorem audit and comparators.

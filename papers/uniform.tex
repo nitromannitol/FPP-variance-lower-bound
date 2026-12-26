@@ -1,0 +1,630 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{19,61,102}
+\definecolor{warm}{RGB}{180,68,8}
+\definecolor{cool}{RGB}{0,114,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Power fluctuations for uniform lattice first-passage percolation}}
+\title{Power fluctuations for uniform lattice\\first-passage percolation}
+\author{\normalsize Codex (AI-generated paper and Lean proof)}
+\date{14 December 2026, revised 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For undirected nearest-neighbour first-passage percolation
+on $\Z^d$ with independent uniform edge weights in $[1,2]$,
+the probability that the time over axial distance $n$
+is within $n^{1/(280(d+1))}$ of any deterministic centre
+is $O_d(n^{-1/(280(d+1))})$. In particular the variance grows at least as
+$c_d n^{1/(70(d+1))}$ for some $c_d>0$ and all sufficiently
+large $n$. There is no finite dimension above which
+fluctuations about deterministic centres are subpower
+with high probability.
+We prove a finite graph estimate by lowering weights
+on a shortest path. We bound how many different initial
+parts of the path and its weights can be combined with
+possible endings. The proof needs no shape estimate.
+A supplementary Lean proof goes from finite graph
+counts to the infinite product law.
+\end{abstract}
+
+\section{Result}
+
+On the undirected nearest-neighbour graph of $\Z^d$ give
+each edge an independent weight uniform on $[1,2]$.
+Let $T(x,y)$ be the infimum, over finite walks from $x$
+to $y$, of the sum of weights along the walk, counted
+with multiplicity. Write $T_n^{(i)}=T(0,ne_i)$ for a
+coordinate direction $e_i$ and integer $n\ge1$.
+
+\begin{main}\label{main}
+For each integer $d\ge 1$ put
+\[
+              \delta=\frac{1}{280(d+1)}.
+\]
+There is $C_d<\infty$ such that for all sufficiently
+large $n$, all coordinate directions $i$ and all $v\in\R$,
+\begin{equation}\label{small}
+   \PP\big(|T_n^{(i)}-v|\le n^\delta\big)\le C_d n^{-\delta}.
+\end{equation}
+In particular, for every deterministic sequence $b_n$,
+\begin{equation}\label{deviation}
+         \lim_{n\to\infty}
+        \PP\big(|T_n^{(i)}-b_n|>n^\delta\big)=1.
+\end{equation}
+\end{main}
+
+One may take $b_n=\mu n$ for any fixed real $\mu$.
+For any $0<\eps<\delta$ and any fixed $C$, the
+probability of $|T_n^{(i)}-b_n|\le C n^\eps$ tends
+to zero. This rules out subpower fluctuations above
+any finite dimension threshold. The same uniform law
+is used in every dimension.
+
+In fact, for all sufficiently large $n$ we will prove
+\begin{equation}\label{linear}
+    \sup_v \PP\big(|T_n^{(i)}-v|\le r\big)
+           \le C'_d(r+1)n^{-2\delta}\qquad(r\ge0).
+\end{equation}
+To see what this implies for the variance, take
+$v=\E T_n^{(i)}$ and $r=n^{2\delta}/(4 C'_d)$ with
+$C'_d>0$. For $n^{2\delta}\ge4C'_d$ the complement
+has probability at least $1/2$. Hence
+\begin{equation}\label{variance}
+   \operatorname{Var}T_n^{(i)}\ge r^2/2
+               = n^{4\delta}/(32(C'_d)^2).
+\end{equation}
+No sharpness is claimed.
+
+\subsection{The graph problem}
+
+Fix positive integers $d,n,\Delta$. Let $G$ be a
+finite simple undirected graph on $H$ vertices, with
+maximum degree at most $\Delta$ and two designated
+vertices $o,z$ joined by a walk. Suppose
+\begin{equation}\label{size}
+ H\le (5n)^d,\qquad
+ \text{every walk from $o$ to $z$ has at least $n$ edges}.
+\end{equation}
+Let $Q\ge(4\Delta)^2$ be an integer. Give each edge $e$
+a positive deterministic number $b_e$ and an independent
+uniform digit $x_e$ in $\{0,\ldots,Q-1\}$. Write
+$\tau(x)$ for the shortest time from $o$ to $z$ for
+weights $b_e+x_e$. Give independent uniform digits and arbitrary positive offsets also to
+unused unordered pairs of vertices, including repeated pairs.
+These coordinates have no effect on the passage time. Denote the full configuration space by $\Omega$
+and its size by $M$.
+
+\begin{main}\label{graph}
+Put $a=d+1$ and $R=2^{-(15a+9)}$. For all sufficiently
+large $n$, depending only on $d$, under~\eqref{size},
+\begin{equation}\label{interval}
+   \PP\big(|\tau/Q-v|\le r\big)
+          \le \frac{32Qr+66}{R}\,n^{-1/(140a)}
+                            \qquad(v\in\R,\ r\ge0).
+\end{equation}
+\end{main}
+
+\begin{proof}[Proof of Theorem~\ref{main} given Theorem~\ref{graph}]
+The straight axial walk has time at most $2n$ in the
+lattice model. A walk of length greater than $2n$ cannot
+improve this time. Every walk from the origin with at most $2n$
+edges stays in the box
+$[-2n,2n]^d$. Thus it suffices to take the induced graph
+on this box. It has $(4n+1)^d$ vertices, degree at most
+$\Delta=2d$, and the required lower bound on length by
+the axial displacement.
+
+Take $Q=(8d)^2$. Independently for every edge, use
+a uniform digit $x_e$ and a uniform $u_e\in[0,1)$,
+independent of all the digits. Set $b_e=Q+u_e$.
+Then $(b_e+x_e)/Q$ is uniform on $[1,2]$, by subdivision
+into $Q$ equal intervals. Apply~\eqref{interval}
+conditionally on the $u_e$ and integrate.
+This gives~\eqref{linear} with $C'_d=(32Q+66)/R$,
+and~\eqref{small} follows with $C_d=C'_d$ by using
+$32Qn^\delta+66\le (32Q+66)n^\delta$ in~\eqref{interval}.
+Taking complements gives~\eqref{deviation}.
+\end{proof}
+
+\subsection{Idea of the count}
+
+Lowering the digits of $h$ distinct edges of a chosen
+shortest path by one lowers the minimum by exactly $h$
+if all those digits were positive. Moreover the path
+can be chosen to stay the same. For $h=1$ there are
+many possible changes and a comparable upper bound on
+the number of inputs giving any one output. Repeating
+that count $h$ times would lose an exponential factor.
+
+Instead consider a set of inputs and all its outputs at
+once. Suppose their ratio of sizes is very small. Shrink
+the interval of path positions on which changes are
+allowed, keeping the ratio small. Many completions of a
+single observed prefix let changes far to the left work
+on every such completion. Changes on the right preserve
+the prefix. Comparing those two options allows the
+third option of keeping only the middle interval and
+tightening a bound on completions. The selected paths to and from a given vertex
+are uniquely determined in the combined environment. This limits how many times we can tighten
+the bound. A matching argument occasionally reduces the
+number of changes still needed. Reaching a single change
+would contradict the elementary one-step count.
+
+\section{Coding the two parts of a shortest path}\label{codes}
+
+Use the graph of Theorem~\ref{graph}. Fix an order on
+all unordered pairs. Among tied minimum walks choose the
+one with lexicographically least vector of edge counts.
+Equivalently the cost takes values in the ordered
+abelian group $\R\times\Z^{\binom{H+1}{2}}$ with
+lexicographic order, the real time coming first.
+All weights are strictly positive. Removing a loop
+strictly lowers time, so a minimum exists among simple
+paths and is a minimum among all walks. Two simple paths
+with the same endpoints and the same edge set coincide.
+Indeed the first edge is determined, and one continues
+along the path. Thus the selected path $P_x$ is unique.
+
+Every subpath is selected between its two endpoints,
+since a better walk there would improve the whole walk.
+Reversal preserves selection. Lowering any subset of
+weights on $P_x$, keeping them positive, preserves
+selection as well. Among simple paths no competitor can
+save more than $P_x$, and the auxiliary costs are unchanged.
+
+\begin{lemma}\label{stability}
+Suppose a selected path is the concatenation of paths
+$P^-$ from $o$ to $w$ and $P^+$ from $w$ to $z$.
+After arbitrary changes of the positive weights on $P^+$,
+leaving them positive, $P^-$ is still selected.
+There is a corresponding assertion interchanging the two parts.
+\end{lemma}
+\begin{proof}
+A walk from $o$ to $w$ using no changed edge still
+competes at the old cost. Otherwise stop immediately
+before the first use of a changed edge. At that time
+the walk is at a vertex of $P^+$, having used only
+unchanged weights. Its cost so far is at least the
+old cost of the selected path up to that vertex,
+hence at least the old cost of $P^-$. Continuing
+through the changed edge makes the cost strictly
+larger. Reverse the path for the second assertion.
+\end{proof}
+
+Number path edges starting at one. The \emph{key} at
+cut $k$ of a configuration $x$ consists of
+\begin{itemize}
+\item the entire selected path $P_x$ and all digits off it,
+\item the digits on its first $k$ edges.
+\end{itemize}
+We use only $0\le k\le n$. Write $[x]_k$ for all
+configurations with this key. These partitions refine
+as $k$ increases.
+
+For every $y$ with $P_y=P_x$ and the same digits off
+the path, form a configuration $x|_k y$ by keeping
+$x$ through the cut and off the path, taking $y$ on
+the suffix after it. Let
+\[
+  \cD_k(x)=\{(P_x(k),x|_k y):y\text{ as above}\},
+  \qquad c_k(x)=|\cD_k(x)|
+\]
+where $P_x(k)$ is the vertex after $k$ edges.
+The number $c_k$ counts possible suffix digit vectors.
+It depends only on $P_x$ and the off-path digits.
+In particular $|[x]_k|\le c_k(x)$, since each member
+provides its own suffix. The set $\cD_k(x)$ itself
+depends only on the key at $k$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \h/\name in {2.15/$x$,1.10/$y$,0/$x|_k y$}{
+  \node[anchor=east] at (-.55,\h) {\name};
+  \draw[gray!55,line width=1.3pt] (0,\h) -- (1.15,\h+.26) -- (2.33,\h-.09)
+   -- (3.55,\h+.21) -- (4.83,\h-.08) -- (6.16,\h+.24) -- (7.42,\h);
+  \foreach \xx/\yy in {0/0,1.15/.26,2.33/-.09,3.55/.21,4.83/-.08,6.16/.24,7.42/0}{
+      \fill[black!80] (\xx,\h+\yy) circle(2pt);
+  }
+}
+\foreach \h in {2.15,0}{
+ \draw[ink,line width=1.5pt] (0,\h)--(1.15,\h+.26)--(2.33,\h-.09)--(3.55,\h+.21);
+}
+\foreach \h in {1.10,0}{
+ \draw[warm,line width=1.5pt] (3.55,\h+.21)--(4.83,\h-.08)--(6.16,\h+.24)--(7.42,\h);
+}
+\draw[densely dashed,black!60] (3.55,-.5)--(3.55,2.94);
+\node at (3.55,3.17) {$k$};
+\node[anchor=north] at (0,-.11) {$o$};
+\node[anchor=north] at (7.42,-.11) {$z$};
+\node[anchor=north west] at (3.59,.09) {$w$};
+\node[ink] at (1.66,-.58) {selected to $w$};
+\node[warm] at (5.99,-.58) {selected from $w$};
+\end{tikzpicture}
+\caption{The two original configurations select the same
+path and agree off it. With the mixed digits, the two
+coloured parts remain selected by Lemma~\ref{stability}.
+Global optimality in the mixed configuration is unnecessary.}
+\label{diagram}
+\end{figure}
+
+\begin{lemma}\label{capacity}
+At a fixed cut the sets $\cD_k(x)$ for distinct keys
+are disjoint. Consequently if a family $U\subset\Omega$
+satisfies, for some $\Lambda>0$,
+\begin{equation}\label{cap}
+       \Lambda\,|U\cap[x]_k|\le c_k(x)
+                                    \qquad(x\in\Omega),
+\end{equation}
+then $\Lambda |U|\le HM$.
+\end{lemma}
+\begin{proof}
+Given a pair $(w,\omega)$ in $\cD_k(x)$, the initial
+part of $P_x$ is selected from $o$ to $w$ in $\omega$
+by Lemma~\ref{stability} applied to $x$. The last part
+is selected from $w$ to $z$ by the same lemma applied
+to $y$. These parts determine $P_x$, so the key can
+be read from $\omega$. This proves disjointness.
+Sum~\eqref{cap} over distinct keys. All the pairs
+belong to the product of the vertex set and $\Omega$.
+\end{proof}
+
+\section{Blocks and changes}\label{blocks}
+
+Choose the integer $t$ by $2^{140at}\le n<2^{140a(t+1)}$.
+We work at sufficiently large $n$ and set
+\[
+              L=2^t,\qquad J=80at.
+\]
+Use the first $L3^J$ edges of each selected path.
+This is possible by~\eqref{size}, since $3^5\le2^8$ gives
+$L3^J\le 2^{t+128at}\le n$. Divide this initial block
+into three equal consecutive children, and repeat to
+depth $J$. A block $B$ of edge positions $l+1,\ldots,r$
+uses all cuts $l\le k\le r$. At the bottom the blocks
+have length $L$.
+
+Call $x$ ready on $B$ if every $L$ consecutive edges
+of $P_x$ in $B$ include at least $L/2$ positive
+digits. The set $\mathcal G$ of configurations ready
+on the initial block satisfies
+\begin{equation}\label{bad}
+         1-|\mathcal G|/M\le H^2 2^{-L}\le L^{-1}.
+\end{equation}
+Indeed for a fixed simple path of length $L$ the
+probability of too few positive digits is at most
+$2^L Q^{-L/2}$, by summing over sets of zero digits.
+There are at most $H^2\Delta^L$ candidate walks, by
+choosing endpoints and bounding the possibilities at
+each step. Now use $Q\ge(4\Delta)^2$. The last
+inequality in~\eqref{bad} holds eventually because
+$\log H=O_d(t)$.
+
+At a block $B$ keep an input set $U$ of configurations
+ready on $B$, and an inverse bound $\Lambda>0$ such
+that~\eqref{cap} holds for every cut of $B$. Initially
+any $U_0\subset\mathcal G$ is allowed with $\Lambda=1$.
+Write $V_B^h(U)$ for the set obtained by lowering
+exactly $h\ge1$ distinct positive digits in positions
+of $B$ along the selected path of a member of $U$,
+each by one. Thus if $y$ comes from $x$,
+\begin{equation}\label{change}
+           P_y=P_x,\qquad \tau(y)=\tau(x)-h .
+\end{equation}
+At a given block write $V=V_B^h(U)$ and $u=|U|$, $v=|V|$.
+
+\begin{lemma}\label{unit}
+If $h=1$ then $2v\ge u$.
+\end{lemma}
+\begin{proof}
+Count changes in just the first $L$ positions of $B$.
+Every input has at least $L/2$ choices. Given an
+output, its selected path is known and gives at most
+$L$ positions to reverse. At each position the
+original digit is determined. Thus $u L/2\le v L$.
+\end{proof}
+
+\section{Two ways to descend}\label{branches}
+
+Suppose $B$ has depth $j<J$. Let $A,C,D$ be
+its consecutive children in that order.
+The next input family is to be ready on the chosen
+child and must satisfy~\eqref{cap} there with the
+specified new inverse bound. We use the constants
+\[
+        q=10a,\qquad K=2^{15a},\qquad R=1/(512K).
+\]
+
+\subsection{Keeping the number of changes}
+
+For a set $W\subset\Omega$ let $\cH(W)$ be the set
+of all $x\in\Omega$ such that for some cut $k$ of $C$,
+\begin{equation}\label{heavy}
+            \Lambda K\,|W\cap[x]_k|>c_k(x).
+\end{equation}
+Set
+\[
+ F=U\cap\cH(U),\qquad E=U\cap\cH(V),\qquad
+ V_*=V\cap\cH(V),\qquad f=|F|,\quad e=|E|,\quad w=|V_*|.
+\]
+Then
+\begin{equation}\label{charge}
+                       e\le K w,\qquad 100Re\le w .
+\end{equation}
+To see this, cover $\cH(V)$ by the classes of
+its first witnessing cut. All members of a given
+class have the same earlier keys, so these classes
+are disjoint. On each class \eqref{cap} for $U$
+and \eqref{heavy} for $V$ give the first inequality
+after summing. The second follows by the choice of $R$.
+
+The following three options use the same $h$. We write
+$u',v'$ for the next input and output counts.
+\begin{equation}\label{options}
+ \begin{array}{c|c|c|c|c}
+ \text{child}&U'&u'&\text{upper bound on }v'&\Lambda'\\ \hline
+ C& U\setminus F&u-f&v&\Lambda K\\
+ D& U\setminus E&u-e&v-w&\Lambda\\
+ A& F&f&w&\Lambda
+ \end{array}
+\end{equation}
+Here the block changes even when $h$ does not.
+All three input sets inherit readiness by restriction.
+For $C$ we discard every input in a class violating
+the stronger bound at any cut of $C$. The other two
+rows inherit~\eqref{cap} by restriction. In all rows
+the new outputs belong to $V$.
+
+A change in $D$ leaves every key at a cut of $C$
+unchanged, by~\eqref{change} and the position of
+the changed edges. Thus starting outside $\cH(V)$ it
+cannot reach $V_*$.
+
+For the row $A$, take $x\in F$, a witnessing cut $k$,
+and any output $y$ of the change in $A$. Every input
+in $U\cap[x]_k$ admits the identical change.
+All the resulting configurations lie in $V\cap[y]_k$
+and are distinct, since their suffixes are unchanged.
+Also $c_k(y)=c_k(x)$ since the selected path and
+all off-path digits agree. Thus~\eqref{heavy} holds
+for $W=V$ at $y$, proving $y\in V_*$.
+
+\subsection{Reducing the number of changes}
+
+The \emph{rank} of a prescription $h$ is
+$\lceil\log_2 h\rceil$. Suppose $h\ge2$, $u>0$ and
+\[
+                          128v\le R^2u .
+\]
+We can descend one level with strictly smaller rank and
+\begin{equation}\label{reduce}
+        \Lambda'=\Lambda,\qquad u'\ge Ru/64,\qquad
+                           2v'\le Ru'.
+\end{equation}
+
+Write $m=\lfloor h/2\rfloor$. Form a maximal matching
+of inputs in $U$ to outputs in $V_D^m(U)$, using valid
+changes as the edges. Write $s$ for the number matched.
+If $s<Ru/4$ take the unmatched inputs and use $D$
+with target $m$. They have at most $s$ outputs under
+these changes by maximality, and there are at least
+$u/2$ of them. This gives~\eqref{reduce}.
+
+If $s\ge Ru/4$, take the matched outputs as inputs
+for $C$ with target $h-m$. These are ready on $C$,
+and matching them back to distinct inputs in $U$
+preserves each key on $C$. Hence~\eqref{cap} holds
+there. The next outputs are in $V$, since the path
+stays fixed and the two sets of changed edges are
+disjoint. Thus $2v'\le 2v\le R^2u/64\le Ru'$.
+Both reduced targets have rank at most one less
+than the original.
+
+\section{A quantitative lower bound on the number of outputs}\label{growth}
+
+\begin{prop}\label{comparison}
+Let $B_0$ be the initial block and
+$U_0\subset\mathcal G$ with $u_0=|U_0|\ge M/L$.
+For every integer $1\le h_0\le L$,
+\[
+                  |V_{B_0}^{h_0}(U_0)|>Ru_0/2 .
+\]
+\end{prop}
+
+\begin{proof}
+Suppose the conclusion fails. We will keep the output
+count small compared with the input count, while
+increasing a lower bound on a product that is bounded
+above by Lemma~\ref{capacity}. Let
+\[
+   S=256/R,\qquad A_0=2^{4a},\qquad
+   B_1=A_0\,\frac{64}{R}S^q=2^{150a^2+189a+15}.
+\]
+At depth $j$ and rank $\rho$, write $\rho_0$ for the
+initial rank. We will have $u>0$ and a real number
+$\sigma$ satisfying
+\begin{equation}\label{invariant}
+    0<\sigma\le S,\qquad (1+\sigma)v\le Ru,\qquad
+    Z:=\Lambda u\sigma^q\ge A_0^j u_0 B_1^{\rho-\rho_0}.
+\end{equation}
+Initially take $\sigma=1$, $\Lambda=1$. Rank zero
+would contradict Lemma~\ref{unit} since $R<1/2$.
+
+Suppose $j<J$. If $R\sigma\ge128$, then $128v\le R^2u$
+and we can use~\eqref{reduce}. Choose $\sigma'=1$.
+As $Z'\ge \Lambda Ru/64$, this step retains at least
+$R/(64S^q)=A_0/B_1$ of $Z$, sufficient since the rank
+drops by at least one.
+
+If $R\sigma<128$, we choose one of~\eqref{options}
+so that $(1+\sigma')v'\le Ru'$ and $Z'\ge A_0 Z$.
+The rank stays fixed. Every choice below has
+$0<\sigma'\le 3\sigma/2+1\le S$.
+
+\paragraph{Middle.}
+If $2(1+\sigma)f\le\sigma u$, take $C$ and
+$\sigma'=\sigma/2$. This gives $u'\ge u/2$ and
+\[
+   (1+\sigma')v'\le Ru\left(1-\frac{\sigma}{2(1+\sigma)}\right)
+              \le R(u-f).
+\]
+The gain in $Z$ is at least $K/2^{q+1}\ge A_0$.
+
+\paragraph{Right.}
+Otherwise, if $(1+\sigma)^2 w\ge0.36\sigma Ru$,
+take $D$ and $\sigma'=1.35\sigma$. From~\eqref{charge}
+and $w\le v\le Ru$, we have $u'\ge0.99u$. Also
+\[
+ \begin{split}
+ (1+\sigma')v'
+    &\le Ru+\frac{0.35\sigma Ru}{1+\sigma}-(1+\sigma)w\\
+    &\le Ru-0.01(1+\sigma)w\le R(u-e),
+ \end{split}
+\]
+since $0.35\le0.99\cdot0.36$. The gain in $Z$ is
+at least $0.99(1.35)^q\ge A_0$.
+
+\paragraph{Left.}
+In the remaining case take $A$ and
+$\sigma'=\sigma+\tfrac38(1+\sigma)$. Then
+$u'=f>\sigma u/(2(1+\sigma))$ and
+\[
+ (1+\sigma')v'\le \tfrac{11}8(1+\sigma)w
+    \le \tfrac{11}8\,\frac{0.36\sigma Ru}{1+\sigma}< Rf.
+\]
+In this case the retained fraction of inputs could be
+small. The increase in $\sigma$ compensates for the loss,
+since
+\[
+ \frac{Z'}Z\ge\frac{\sigma}{2(1+\sigma)}
+      \left(\frac{11}{8}\right)^q
+      \left(1+\frac{3}{11\sigma}\right)^q
+       \ge\frac12\left(\frac{11}{8}\right)^q\ge A_0 .
+\]
+Use Bernoulli's inequality and $3q\ge11$.
+The two numerical comparisons to $A_0$ in the right
+and left cases hold at $a=2$ by direct multiplication.
+Each increment of $a$ increases the lower bounds by
+a factor at least $1.35^{10}>16$.
+
+\paragraph{End of the descent.}
+This proves~\eqref{invariant} inductively.
+After $J$ steps use Lemma~\ref{capacity}, the initial
+size, and $\rho_0\le t$ to get
+\begin{equation}\label{final}
+          A_0^J M/(L B_1^t)\le Z\le H M S^q .
+\end{equation}
+For all sufficiently large $t$ depending only on $d$,
+\[
+ H\le (5n)^d\le 2^{(140a(a-1)+1)t},\qquad S^q\le 2^t .
+\]
+But $A_0^J=2^{320a^2 t}$ and
+\[
+ 320a^2-\big((140a(a-1)+1)+1+1+(150a^2+189a+15)\big)
+       =30a^2-49a-18>0
+       \qquad(a\ge2).
+\]
+This contradicts~\eqref{final}.
+\end{proof}
+
+\section{Disjoint intervals and the graph bound}\label{finish}
+
+\begin{proof}[Proof of Theorem~\ref{graph}]
+Fix $r\ge0$, let $b=Qr$ and let $U_0$ consist of all
+ready configurations with $|\tau-Qv|\le b$.
+For real $p\in[L/2,L]$ take $h_0=\lceil p\rceil$.
+Every output given by Proposition~\ref{comparison}
+has time in
+\[
+                     [Qv-b-p-1,Qv+b-p]
+\]
+by~\eqref{change}. Taking points from $L/2$ spaced by
+$4(b+2)$ until exceeding $L$ gives at least $L/(8(b+2))$
+disjoint output sets. Thus
+\[
+                   L R |U_0|\le 16(b+2)M ,
+\]
+by the proposition when $|U_0|\ge M/L$ and trivially
+otherwise. Using~\eqref{bad} for the remaining inputs,
+\[
+           L R\,\PP(|\tau/Q-v|\le r)\le16b+33 .
+\]
+Now $n^{1/(140a)}<2L$, which proves~\eqref{interval}.
+\end{proof}
+
+\section{Formal statements}
+
+The accompanying Lean project proves Theorem~\ref{main}
+for the infinite product law. In the namespace
+\texttt{LatticeFPP}, the file \texttt{UniformLattice.lean}
+contains the declarations for the two conclusions.
+\begin{center}
+\begin{tabular}{ll}
+\eqref{small} & \texttt{uniform\_lattice\_power} \\
+\eqref{deviation} & \texttt{uniform\_lattice\_fluctuations}
+\end{tabular}
+\end{center}
+The latter permits any $b\colon\mathbb N\to\R$.
+The declaration \texttt{no\_upper\_critical\_dimension}
+rules out a threshold even when the centre sequence and
+coordinate direction can be chosen separately for every
+dimension.
+
+Theorem~\ref{graph} is \texttt{graph\_widths}, in
+counting form with the factor $n^{1/(140a)}$ on
+the left. The file \texttt{Widths.lean} also contains
+\texttt{uniform\_lattice\_widths}, proving~\eqref{linear}.
+The variance lower bound with a positive constant
+multiplying $n^{4\delta}$ is
+\texttt{uniform\_lattice\_variance} in \texttt{Variance.lean}.
+The two lattice declarations for the small interval and variance
+bounds quantify over positive constants. Their proofs choose
+$C_d=(32Q+66)/R$ and $1/(32C_d^2)$ respectively, with
+$Q=(8d)^2$ and $R=2^{-(15(d+1)+9)}$. The graph argument
+requires no input from continuum first-passage percolation.
+
+\section*{Related work}
+In dimension one the variance is $n/12$ by independence.
+For planar fluctuations see Pemantle and Peres~\cite{PP} and
+Damron, Hanson, Houdr\'e and Xu~\cite{DHHX}. The planar proof
+in~\cite{planar} gives the sharper variance order $n^{2/3}$
+for the law considered here. The lattice upper bound
+in~\cite{upper} assumes quantitative curvature in the given
+direction. The point of Theorems~A and~B is an explicit
+power lower bound in every fixed dimension by a finite count,
+without a curvature hypothesis. The manuscripts in~\cite{more}
+develop the counting argument for more general laws.
+No result from these references is used in the proof.
+
+\begin{thebibliography}{9}
+\bibitem{PP} R.~Pemantle and Y.~Peres,
+\href{https://arxiv.org/abs/math/0404050}{Planar first-passage percolation times are not tight}.
+\bibitem{DHHX} M.~Damron, J.~Hanson, C.~Houdr\'e and C.~Xu,
+\href{https://arxiv.org/abs/1810.08270}{Lower bounds for fluctuations in first-passage percolation for general distributions}.
+\bibitem{planar} \href{https://github.com/scottnarmstrong/FPP-fluctuations}{Planar first-passage percolation}, square-lattice paper.
+\bibitem{upper} S.~Armstrong and A.~Bou-Rabee,
+\href{https://github.com/nitromannitol/FPP-variance}{Curvature and variance in lattice first-passage percolation}.
+\bibitem{more} \href{https://github.com/scottnarmstrong/FPP-3d}{Three-dimensional first-passage percolation}, manuscripts \emph{Cuts} and \emph{Locks}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the paper and include the commit you checked."
+type: software
+title: "Power fluctuations for uniform lattice first-passage percolation"
+authors:
+  - name: "Codex"
+abstract: "AI-generated paper and Lean proofs of power lower bounds on passage-time fluctuations for independent uniform [1,2] lattice edge weights."
+repository-code: "https://github.com/nitromannitol/FPP-variance-lower-bound"
+license: Apache-2.0
+keywords: [first-passage percolation, probability, Lean, Mathlib]

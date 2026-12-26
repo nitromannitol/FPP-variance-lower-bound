@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: Power fluctuations for uniform lattice first-passage percolation
+  description: For independent uniform [1,2] weights on the integer lattice in every
+    positive dimension d, axial passage times have variance at least a positive constant
+    times n^(1/(70(d+1))) for all sufficiently large n.
+  authors:
+  - Codex
+  responsible_maintainers:
+  - Ahmed Bou-Rabee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  msc2020:
+  - 60K35
+  - 82B43
+sources:
+- title: Power fluctuations for uniform lattice first-passage percolation
+  authors:
+  - Codex
+  type: article
+  location: papers/uniform.pdf
+  relationship: formalizes
+status:
+  scope: The finite graph count and the infinite product lattice law. Challenge placeholders
+    are isolated from the proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: LatticeFPP.uniform_lattice_power
+    file: LatticeFPP/UniformLattice.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: Audit/Lattice/comparator.json
+    literature_dependencies: []
+  - declaration: LatticeFPP.uniform_lattice_fluctuations
+    file: LatticeFPP/UniformLattice.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: Audit/Lattice/comparator.json
+    literature_dependencies: []
+  - declaration: LatticeFPP.uniform_lattice_widths
+    file: LatticeFPP/Widths.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: Audit/Lattice/comparator.json
+    literature_dependencies: []
+  - declaration: LatticeFPP.uniform_lattice_variance
+    file: LatticeFPP/Variance.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: Audit/Lattice/comparator.json
+    literature_dependencies: []
+  - declaration: LatticeFPP.no_upper_critical_dimension
+    file: LatticeFPP/Conclusion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: Audit/Lattice/comparator.json
+    literature_dependencies: []
+  - declaration: LatticeFPP.graph_widths
+    file: LatticeFPP/Widths.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: Audit/Graph/comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    tool_setup: Lean 4 and Mathlib
+fidelity:
+  divergences: Unused unordered pairs have independent digits and positive offsets.
+    The finite graph inequality uses counts. The variance theorem quantifies over
+    a positive constant.
+review:
+  status: agent-reviewed
+  notes: Two AI comparisons of the statements. No human review is claimed.
+alignment:
+  namespace: LatticeFPP
+  statements:
+  - source: Theorem A, small intervals
+    lean: LatticeFPP.uniform_lattice_power
+    module: LatticeFPP.UniformLattice
+    status: proved
+  - source: Theorem A, deterministic centers
+    lean: LatticeFPP.uniform_lattice_fluctuations
+    module: LatticeFPP.UniformLattice
+    status: proved
+  - source: Equation (1.3)
+    lean: LatticeFPP.uniform_lattice_widths
+    module: LatticeFPP.Widths
+    status: proved
+  - source: Equation (1.4)
+    lean: LatticeFPP.uniform_lattice_variance
+    module: LatticeFPP.Variance
+    status: proved
+  - source: Theorem A, subpower consequence
+    lean: LatticeFPP.no_upper_critical_dimension
+    module: LatticeFPP.Conclusion
+    status: proved
+  - source: Theorem B
+    lean: LatticeFPP.graph_widths
+    module: LatticeFPP.Widths
+    status: proved

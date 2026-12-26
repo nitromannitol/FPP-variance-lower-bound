@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Audit.Graph.Challenge",
+  "solution_module": "Audit.Graph.Solution",
+  "theorem_names": [
+    "CheckGraph.graph_widths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

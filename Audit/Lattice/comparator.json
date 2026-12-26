@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Audit.Lattice.Challenge",
+  "solution_module": "Audit.Lattice.Solution",
+  "theorem_names": [
+    "CheckLattice.uniform_lattice_power",
+    "CheckLattice.uniform_lattice_fluctuations",
+    "CheckLattice.uniform_lattice_widths",
+    "CheckLattice.uniform_lattice_variance",
+    "CheckLattice.no_upper_critical_dimension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
