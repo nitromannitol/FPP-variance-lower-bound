@@ -92,15 +92,15 @@ theorem splice_overlap (hG : 2 ≤ G) (hit : P → L → Prop) (time : L → ℝ
     (hsep : ∀ i j, i < j → time (q i) + gap ≤ time (q j))
     (hmono : Monotone (time ∘ q'))
     (hord : time (q' (mid hG)) ≤ time (q (mid hG)))
-    (join : ∀ z, hit p z → hit γ z →
-      ∃ π, near π ∧ ∀ w, time w + gap ≤ time z → hit π w → hit γ w) :
+    (join : ∀ k, hit p (q k) → hit γ (q k) →
+      ∃ π, near π ∧ ∀ i, time (q' i) + gap ≤ time (q k) → hit π (q' i) → hit γ (q' i)) :
     3 * G ≤ 10 * (visits hit q' γ).card := by
   obtain ⟨k, hk, hkp, hmid⟩ := shared_after_median hG _ _ hmatch (hforced p hπ)
-  obtain ⟨π, hπ', hkeep⟩ := join (q k) (mem_visits.mp hkp) (mem_visits.mp hk)
+  obtain ⟨π, hπ', hkeep⟩ := join k (mem_visits.mp hkp) (mem_visits.mp hk)
   refine early_coverage hG _ _ (hforced' π hπ') ?_
   intro i hi hle
   have hbefore : time (q' i) ≤ time (q' (mid hG)) := hmono hle
   have hgap := (add_le_add_left (hbefore.trans hord) gap).trans (hsep _ _ hmid)
-  exact mem_visits.mpr (hkeep _ hgap (mem_visits.mp hi))
+  exact mem_visits.mpr (hkeep i hgap (mem_visits.mp hi))
 
 end Passage
