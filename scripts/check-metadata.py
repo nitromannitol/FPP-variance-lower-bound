@@ -4,6 +4,9 @@ import json
 import re
 
 readme = Path("README.md").read_text()
+# GitHub's README renderer rejects this macro even when ordinary TeX accepts it.
+if re.search(r"\\operatorname\b", readme):
+    raise SystemExit("README.md uses an unsupported GitHub math command: operatorname")
 metadata = Path("formalization.yaml").read_text()
 citation = Path("CITATION.cff").read_text()
 for target in re.findall(r"\]\(([^)]+)\)", readme):

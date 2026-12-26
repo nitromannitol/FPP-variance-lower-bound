@@ -9,12 +9,12 @@ If a traveler can choose among many routes, how much can the fastest travel time
 
 ## The lattice result
 
-Fix an integer $d \ge 1$. Give each undirected nearest-neighbor edge of $\mathbb{Z}^d$ an independent weight uniform on $[1,2]$. For each index $i$ from $1$ to $d$, write $e_i$ for the corresponding coordinate unit vector. For a positive integer $n$, let $T_n$ be the passage time from the origin to $n e_i$. This is the infimum of the total weights of all finite walks between the two points, counting each traversal. Write $\mathbb{P}$ for probability and $\operatorname{Var}$ for variance under this law.
+Fix an integer $d \ge 1$. Give each undirected nearest-neighbor edge of $\mathbb{Z}^d$ an independent weight uniform on $[1,2]$. For each index $i$ from $1$ to $d$, write $e_i$ for the corresponding coordinate unit vector. For a positive integer $n$, let $T_n$ be the passage time from the origin to $n e_i$. This is the infimum of the total weights of all finite walks between the two points, counting each traversal. Let $V_n$ be the variance of $T_n$ and write $\mathbb{P}$ for probability under this law.
 
 **Variance lower bound.** There are a positive constant $c_d$ and an integer $n_d \ge 1$ such that for every integer $n \ge n_d$ and every choice of axis,
 
 $$
-\operatorname{Var}(T_n) \ge c_d n^{1/(70(d+1))}.
+V_n \ge c_d n^{1/(70(d+1))}.
 $$
 
 **Theorem A.** Set $\delta = 1/(280(d+1))$. There is a positive constant $C_d$ such that for all sufficiently large integers $n$, every axis and every real center $v$,
