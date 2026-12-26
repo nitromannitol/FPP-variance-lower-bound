@@ -112,6 +112,9 @@ jobs:
       - name: Axiom audit
         run: python3 scripts/check-axioms.py --log "$RUNNER_TEMP/axioms.log"
 
+      - name: Test path recovery on small graphs
+        run: python3 scripts/lattice_codes.py
+
       - name: Check metadata and documentation
         run: python3 scripts/check-metadata.py
 

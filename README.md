@@ -44,6 +44,8 @@ In the other direction, [Damron, Hanson and Sosoe](https://arxiv.org/abs/1306.11
 
 ## Proofs and checks
 
+The [proof guide](docs/proof.md) maps the paper to the Lean files and includes [four stages of the proof](https://github.com/nitromannitol/FPP-variance-lower-bound/commits/proof-history), a [mathematical self-check](papers/uniform-check.pdf) and [exhaustive examples](scripts/lattice_codes.py) on small graphs.
+
 | Paper | Lean proof | Mathlib-only challenge |
 | --- | --- | --- |
 | Theorem A and deterministic centers | [UniformLattice](LatticeFPP/UniformLattice.lean) | [Lattice](Audit/Lattice/Challenge.lean) |
